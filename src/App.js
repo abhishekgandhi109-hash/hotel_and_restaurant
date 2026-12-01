@@ -1,10 +1,11 @@
 
 import React from "react";
-import Contact from "./Contact us/Contact";
+import Contact from "./Pages/Contact/Contact";
+import "./App.css";
 
 function App() {
   return (
-    <div>
+    <div className="app-background">
       <Contact />
     </div>
   );
