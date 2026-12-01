@@ -1,0 +1,29 @@
+
+.contact {
+  text-align: center;
+  padding: 40px;
+  background: #e0f2fe;
+}
+
+.contact h1 {
+  color: #123c69;
+}
+
+.contact input,
+.contact textarea {
+  display: block;
+  width: 300px;
+  padding: 12px;
+  margin: 15px auto;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.contact button {
+  background: #0077b6;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
