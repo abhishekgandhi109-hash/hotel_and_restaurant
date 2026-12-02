@@ -1,0 +1,217 @@
+.page-section-pad {
+  padding: 64px 0 80px;
+}
+
+/* About Page */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-content h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  margin: 8px 0 18px;
+}
+
+.about-content p {
+  font-size: 15.5px;
+  color: var(--espresso-soft);
+  margin-bottom: 16px;
+}
+
+/* Cards Grid (Why Choose Us, Facilities, Testimonials) */
+.cards-3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.cards-4-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.info-luxury-card {
+  background-color: rgba(244, 237, 224, 0.58);
+  border: 1px solid rgba(200, 138, 46, 0.32);
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.info-luxury-card h2,
+.info-luxury-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 19px;
+  margin: 6px 0 10px;
+}
+
+.info-luxury-card p {
+  font-size: 14px;
+  color: var(--espresso-soft);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gallery-card {
+  position: relative;
+  height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 138, 46, 0.35);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(43, 27, 18, 0.85), transparent 55%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--ivory);
+}
+
+.gallery-overlay span {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.gallery-overlay h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+/* Testimonials */
+.review-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--espresso) !important;
+  margin: 12px 0 16px;
+}
+
+.review-author {
+  padding-top: 12px;
+  border-top: 1px solid rgba(200, 138, 46, 0.25);
+  font-size: 13px;
+}
+
+.review-form-box {
+  max-width: 680px;
+  margin: 54px auto 0;
+  background-color: rgba(244, 237, 224, 0.75);
+  border: 1px solid rgba(200, 138, 46, 0.45);
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.review-form-box h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.luxury-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 138, 46, 0.4);
+  background-color: var(--ivory);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+/* FAQs Accordion */
+.faq-container {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background-color: rgba(244, 237, 224, 0.6);
+  border: 1px solid rgba(200, 138, 46, 0.35);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.faq-question-btn {
+  width: 100%;
+  padding: 20px 24px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.faq-toggle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--ivory);
+  border: 1px solid rgba(200, 138, 46, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding: 16px 24px 20px;
+  background-color: rgba(252, 249, 242, 0.8);
+  border-top: 1px solid rgba(200, 138, 46, 0.2);
+  font-size: 14.5px;
+  color: var(--espresso-soft);
+}
+
+@media (max-width: 960px) {
+  .about-grid,
+  .cards-3-grid,
+  .cards-4-grid,
+  .gallery-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}

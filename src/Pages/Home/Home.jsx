@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,6 +11,7 @@ import {
   Check,
   MapPin,
 } from "lucide-react";
+
 import { videoShowcaseDishes, roomsData } from "../Data/siteData";
 import "./Home.css";
 

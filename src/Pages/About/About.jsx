@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import "../InnerPages.css";
+import "../innerPages.css";
 
 export default function AboutPage() {
   return (
