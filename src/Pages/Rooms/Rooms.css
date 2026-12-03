@@ -1,0 +1,66 @@
+.rooms-page-wrap {
+  padding: 56px 0 80px;
+}
+
+.filter-tabs-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 50px;
+  background-color: var(--champagne);
+  border: 1px solid rgba(200, 138, 46, 0.35);
+  margin-bottom: 36px;
+}
+
+.filter-tab-btn {
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  color: var(--espresso);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.filter-tab-btn.active {
+  background-color: var(--espresso);
+  color: var(--ivory);
+}
+
+.rooms-full-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.room-meta-line {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-crimson);
+  margin-bottom: 4px;
+}
+
+.room-amenities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.amenity-chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--ivory);
+  border: 1px solid rgba(200, 138, 46, 0.3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .rooms-full-grid {
+    grid-template-columns: 1fr;
+  }
+}

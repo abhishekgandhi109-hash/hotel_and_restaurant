@@ -1,0 +1,46 @@
+.un-header-inner {
+  max-width: 1380px !important;
+  margin: 0 auto !important;
+  padding: 12px 24px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.un-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.un-brand-logo {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.un-tasting-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #c99b52;
+  border-radius: 999px;
+  background-color: #fbf5eb;
+  color: #2b1d12;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.un-tasting-count {
+  background-color: #9e1b1b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+}

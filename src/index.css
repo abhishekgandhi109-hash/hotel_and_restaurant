@@ -1,13 +1,78 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --ivory: #fcf8f2;
+  --champagne: #f5ebd9;
+  --espresso: #24170e;
+  --gold-crimson: #9a5b13;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.inner-banner {
+  background-color: #f5ebd9;
+  padding: 50px 24px;
+  text-align: center;
+  border-bottom: 1px solid #e6d5b8;
+}
+
+.room-preview-card {
+  background: #ffffff;
+  border: 1px solid #eadcc5;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.room-preview-img {
+  position: relative;
+  height: 230px;
+}
+
+.room-preview-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #24170e;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.room-preview-body {
+  padding: 20px;
+}
+
+.room-preview-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #f0e4d0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-price-tag {
+  font-weight: 700;
+  color: #24170e;
+}
+
+.btn-small-book {
+  background-color: #24170e;
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #c99b52;
+}
+
+.btn-small-book:hover {
+  background-color: #3d2819;
 }
