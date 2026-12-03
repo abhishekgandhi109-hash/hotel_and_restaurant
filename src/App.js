@@ -26,13 +26,13 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
-            <Route path="/facilities" element={<FacilitiesPage />} />
-            <Route path="/menu" element={<MenuPage />} />
-            <Route path="/rooms" element={<RoomsPage />} />
+             <Route path="/facilities" element={<FacilitiesPage />} />
+              <Route path="/menu" element={<MenuPage />} />
+               <Route path="/rooms" element={<RoomsPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/testimonials" element={<TestimonialsPage />} />
             <Route path="/faqs" element={<FaqsPage />} />
+             <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
             <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </main>
