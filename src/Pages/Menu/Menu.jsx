@@ -213,6 +213,14 @@ const dishes = [
   description: "Creamy mango ice cream prepared with a delicious tropical mango flavour.",
   image: "https://www.coldlove.in/cdn/shop/products/fresh-mango-ice-cream-coldlove.jpg?v=1690349373&width=1445"
 },
+{
+    id: 31,
+    name: "Pesto Paneer Pizza",
+    category: "SIGNATURE PIZZA",
+    price: 379,
+    tag: "MUST TRY",
+    description: "Italian pesto sauce, paneer, mozzarella and fresh basil."
+  },
   {
     id: 24,
     name: "Pistachio Ice Cream",
