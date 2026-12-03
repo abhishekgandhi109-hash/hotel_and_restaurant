@@ -1,380 +1,639 @@
-import React, { useState, useEffect, useRef } from "react";
+
+import React from "react";
 import { Link } from "react-router-dom";
 
 import {
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
-  BedDouble,
-  Utensils,
-  Sparkles,
-  Check,
   MapPin,
+  Utensils,
+  BedDouble,
+  Wifi,
+  Coffee,
+  Car,
+  Star,
+  CheckCircle,
 } from "lucide-react";
 
-import { videoShowcaseDishes, roomsData } from "../Data/siteData";
+import { roomsData } from "../Data/siteData";
 import "./Home.css";
 
+// FOOD DATA
+const foodImages = [
+  {
+    name: "Royal Punjabi Thali",
+    category: "SIGNATURE DISH",
+    image:
+      "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85",
+    description: "A delicious traditional Indian dining experience.",
+  },
+  {
+    name: "Indian Cuisine",
+    category: "AUTHENTIC FLAVOURS",
+    image:
+      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=85",
+    description: "Discover the rich taste of Indian food.",
+  },
+  {
+    name: "Fine Dining",
+    category: "RESTAURANT SPECIAL",
+    image:
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85",
+    description: "Enjoy wonderful moments with great food.",
+  },
+];
+
 export default function HomePage() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const touchStartX = useRef(0);
-
-  const current = videoShowcaseDishes[activeSlide];
-
-  const handleNext = () =>
-    setActiveSlide((prev) => (prev + 1) % videoShowcaseDishes.length);
-
-  const handlePrev = () =>
-    setActiveSlide((prev) =>
-      prev === 0 ? videoShowcaseDishes.length - 1 : prev - 1
-    );
-
-  // Keyboard Arrow Navigation (Video ke Step 2 jaisa)
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === "ArrowRight") handleNext();
-      if (e.key === "ArrowLeft") handlePrev();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  // Swipe / Drag Support
-  const onPointerDown = (e) => {
-    touchStartX.current = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-  };
-
-  const onPointerUp = (e) => {
-    const endX =
-      e.clientX || (e.changedTouches && e.changedTouches[0].clientX) || 0;
-    const diff = touchStartX.current - endX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) handleNext();
-      else handlePrev();
-    }
-  };
-
-  const isHotel = current.category.includes("HOTEL");
+  const roomList = roomsData.slice(0, 3);
 
   return (
-    <div className="un-video-home">
-      {/* =================================================================== */}
-      {/* 1. VIDEO-STYLE FULL-SCREEN INTERACTIVE HERO SHOWCASE (00:00-00:05)  */}
-      {/* =================================================================== */}
-      <section
-        className="un-stage"
-        style={{ background: current.bgGradient }}
-        onMouseDown={onPointerDown}
-        onMouseUp={onPointerUp}
-        onTouchStart={onPointerDown}
-        onTouchEnd={onPointerUp}
-      >
-        {/* Giant Background Watermark Word */}
-        <div key={current.bgWord} className="un-stage-watermark">
-          {current.bgWord}
-        </div>
+    <div className="elite-home">
 
-        {/* 3-Column Interactive Grid */}
-        <div className="un-stage-grid">
-          {/* Left Content */}
-          <div key={`left-${current.id}`} className="un-stage-left un-fade-in">
-            <div
-              className="un-stage-pill"
-              style={{ color: current.accent, borderColor: current.accent }}
-            >
-              {isHotel ? <BedDouble size={14} /> : <Utensils size={14} />}
-              <span>
-                {current.number} / {current.category}
-              </span>
-            </div>
+      {/* =====================================
+          1. HERO SECTION WITH VIDEO
+      ===================================== */}
 
-            <h1 className="un-stage-title">{current.title}</h1>
-            <p className="un-stage-tagline" style={{ color: current.accent }}>
-              {current.tagline}
-            </p>
-            <p className="un-stage-desc">{current.desc}</p>
+      <section className="elite-hero">
 
-            <div className="un-stage-cta-row">
-              <div>
-                <span className="un-stage-price">{current.price}</span>
-                <span className="un-stage-unit">{current.unit}</span>
-              </div>
+        <video
+          className="elite-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source
+            src="/videos/hotel-hero.mp4"
+            type="video/mp4"
+          />
+        </video>
 
-              <Link
-                to={current.ctaLink}
-                onClick={() => window.scrollTo(0, 0)}
-                className="un-stage-btn"
-                style={{ backgroundColor: current.accent }}
-              >
-                <span>{current.ctaText}</span>
-                <ArrowRight size={16} />
-              </Link>
-            </div>
+        <div className="elite-hero-overlay"></div>
+
+        <div className="elite-hero-content">
+
+          <span className="elite-eyebrow">
+            WELCOME TO ELITE ESCAPE
+          </span>
+
+          <h1>
+            Experience Luxury.
+            <br />
+            <span>Discover Comfort.</span>
+          </h1>
+
+          <p>
+            Experience exceptional hospitality, beautiful rooms
+            and unforgettable dining moments.
+          </p>
+
+          <div className="elite-hero-buttons">
+
+            <Link to="/rooms" className="elite-btn-gold">
+              EXPLORE OUR ROOMS
+              <ArrowRight size={17} />
+            </Link>
+
+            <Link to="/menu" className="elite-btn-outline">
+              EXPLORE MENU
+            </Link>
+
           </div>
 
-          {/* Center Floating Image */}
-          <div className="un-stage-center">
-            <div
-              key={`img-${current.id}`}
-              className="un-floating-visual un-pop-in"
-              style={{ boxShadow: `0 0 90px ${current.accent}44` }}
-            >
-              <img src={current.img} alt={current.title} draggable="false" />
-            </div>
+          <div className="elite-hero-bottom">
+            <span>PREMIUM HOSPITALITY</span>
+            <span>✦</span>
+            <span>FINE DINING</span>
+            <span>✦</span>
+            <span>ROYAL COMFORT</span>
           </div>
 
-          {/* Right Glass Details Panel */}
-          <div key={`right-${current.id}`} className="un-stage-right un-fade-in">
-            <div className="un-glass-box">
-              <div className="un-glass-head">
-                <Sparkles size={15} style={{ color: current.accent }} />
-                <span>HIGHLIGHTS &amp; SPECS</span>
-              </div>
-
-              {current.specs.map((item) => (
-                <div key={item.label} className="un-glass-row">
-                  <span className="un-glass-label">{item.label}</span>
-                  <span className="un-glass-val">{item.value}</span>
-                </div>
-              ))}
-
-              <div className="un-glass-foot">
-                <Check size={15} style={{ color: current.accent }} />
-                <span>100% Pure-Veg &amp; Heritage Comfort</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Circular Thumbnails + Progress Bar */}
-        <div className="un-dock-wrap">
-          <div className="un-dock-controls">
-            <button
-              onClick={handlePrev}
-              className="un-dock-arrow"
-              aria-label="Previous"
-            >
-              <ChevronLeft size={19} />
-            </button>
-
-            <div className="un-dock-thumbs">
-              {videoShowcaseDishes.map((item, idx) => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveSlide(idx)}
-                  className={`un-dock-thumb ${
-                    idx === activeSlide ? "active" : ""
-                  }`}
-                  style={{
-                    borderColor:
-                      idx === activeSlide
-                        ? item.accent
-                        : "rgba(255,255,255,0.22)",
-                  }}
-                  title={item.title}
-                >
-                  <img src={item.img} alt={item.title} />
-                </button>
-              ))}
-            </div>
-
-            <button
-              onClick={handleNext}
-              className="un-dock-arrow"
-              aria-label="Next"
-            >
-              <ChevronRight size={19} />
-            </button>
-          </div>
-
-          <div className="un-dock-progress">
-            <div
-              className="un-dock-fill"
-              style={{
-                width: `${
-                  ((activeSlide + 1) / videoShowcaseDishes.length) * 100
-                }%`,
-                backgroundColor: current.accent,
-              }}
-            />
-          </div>
-          <span className="un-swipe-hint">SWIPE OR USE ARROWS TO EXPLORE</span>
         </div>
       </section>
 
-      {/* =================================================================== */}
-      {/* 2. EDITORIAL "THE EXPERIENCE" + COLORED CARDS (Video 00:06 - 00:07) */}
-      {/* =================================================================== */}
-      <section className="un-editorial-section">
-        <div className="container">
-          <div className="un-editorial-header">
-            <h2 className="un-big-editorial-title">
-              THE
+
+      {/* =====================================
+          2. INTRODUCTION / LOCATION
+      ===================================== */}
+
+      <section className="elite-intro section-padding">
+
+        <div className="elite-container">
+
+          <div className="elite-section-heading">
+
+            <span>THE ART OF HOSPITALITY</span>
+
+            <h2>
+              A Destination for
               <br />
-              <span>EXPERIENCE</span>
+              <i>Beautiful Experiences</i>
             </h2>
-            <div className="un-editorial-right">
-              <p>
-                Welcome to <strong>Elite Escape — Hotel &amp; Restaurant</strong>.
-                Where handcrafted heritage suites and a 100% pure-vegetarian
-                multi-cuisine kitchen meet under one golden roof.
-              </p>
-              <div className="un-editorial-links">
-                <Link
-                  to="/rooms"
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="btn-primary-dark"
-                >
-                  All Heritage Rooms
-                </Link>
-                <Link
-                  to="/menu"
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="btn-secondary-gold"
-                >
-                  Full 28-Course Menu
-                </Link>
-              </div>
-            </div>
+
           </div>
 
-          {/* 3 Colored Signature Showcase Cards (Video ke 00:07 frame jaisa) */}
-          <div className="un-colored-cards-grid">
-            <div
-              className="un-color-card"
-              style={{
-                background: "linear-gradient(155deg, #4A2E1B 0%, #24140B 100%)",
-              }}
-            >
-              <span className="un-card-tag" style={{ color: "#E5B24C" }}>
-                HERITAGE SUITES
-              </span>
-              <div className="un-card-img-box">
-                <img src={roomsData[0].img} alt={roomsData[0].name} />
-              </div>
-              <div className="un-card-bottom">
-                <div>
-                  <h3>{roomsData[0].name}</h3>
-                  <p>From {roomsData[0].price} / night</p>
-                </div>
-                <Link
-                  to="/rooms"
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="un-card-circle-btn"
-                  style={{ backgroundColor: "#E5B24C" }}
-                >
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
+          <p className="elite-intro-description">
+            Welcome to Elite Escape — Hotel &amp; Restaurant.
+            Discover a perfect combination of comfort, elegance,
+            delicious food and memorable hospitality.
+            Every detail is designed to make your experience special.
+          </p>
 
-            <div
-              className="un-color-card"
-              style={{
-                background: "linear-gradient(155deg, #5E3812 0%, #291605 100%)",
-              }}
-            >
-              <span className="un-card-tag" style={{ color: "#F6C95E" }}>
-                PURE-VEG THALI
-              </span>
-              <div className="un-card-img-box">
-                <img
-                  src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80"
-                  alt="Maharaja Punjabi Thali"
-                />
-              </div>
-              <div className="un-card-bottom">
-                <div>
-                  <h3>Maharaja Thali</h3>
-                  <p>₹340 • 9 Royal Courses</p>
-                </div>
-                <Link
-                  to="/menu"
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="un-card-circle-btn"
-                  style={{ backgroundColor: "#F6C95E" }}
-                >
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
-
-            <div
-              className="un-color-card"
-              style={{
-                background: "linear-gradient(155deg, #1E422E 0%, #0D1F15 100%)",
-              }}
-            >
-              <span className="un-card-tag" style={{ color: "#8EE3AC" }}>
-                GROUP &amp; FAMILY STAY
-              </span>
-              <div className="un-card-img-box">
-                <img src={roomsData[2].img} alt={roomsData[2].name} />
-              </div>
-              <div className="un-card-bottom">
-                <div>
-                  <h3>8 Bed AC Room</h3>
-                  <p>From {roomsData[2].price} / night</p>
-                </div>
-                <Link
-                  to="/rooms"
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="un-card-circle-btn"
-                  style={{ backgroundColor: "#8EE3AC" }}
-                >
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 3. GIANT HORIZONTAL MARQUEE TICKER (Video 00:08 frame jaisa)        */}
-      {/* =================================================================== */}
-      <section className="un-giant-ticker">
-        <div className="un-ticker-track">
-          <span>ROYAL SUITES</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>PUNJABI THALI</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>KATHIYAWADI</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>TANDOORI KHAJANA</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>8 BED FAMILY ROOM</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>ROYAL SUITES</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>PUNJABI THALI</span>
-          <span className="un-ticker-dot">✦</span>
-          <span>KATHIYAWADI</span>
-          <span className="un-ticker-dot">✦</span>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 4. QUICK LOCATION & DIRECT RESERVATION STRIP                        */}
-      {/* =================================================================== */}
-      <section className="container un-bottom-cta">
-        <div className="un-bottom-banner">
-          <div>
-            <span className="un-banner-eyebrow">
-              <MapPin size={14} /> NH-48 HIGHWAY • GOLDEN CHOWKDI, VADODARA
-            </span>
-            <h2>Ready for a Royal Stay or Family Feast?</h2>
-          </div>
-          <Link
-            to="/contact"
-            onClick={() => window.scrollTo(0, 0)}
-            className="btn-primary-dark"
-          >
-            <span>Book Room or Table</span>
-            <ArrowRight size={16} />
+          <Link to="/about" className="elite-text-link">
+            DISCOVER OUR STORY
+            <ArrowRight size={17} />
           </Link>
+
+          <div className="elite-feature-grid">
+
+            <div className="elite-feature">
+
+              <MapPin size={30} />
+
+              <h3>Prime Location</h3>
+
+              <p>
+                Convenient location with easy access to nearby
+                destinations and attractions.
+              </p>
+
+            </div>
+
+            <div className="elite-feature">
+
+              <Utensils size={30} />
+
+              <h3>Multi-Cuisine Restaurant</h3>
+
+              <p>
+                Enjoy delicious food and a wonderful dining
+                experience with family and friends.
+              </p>
+
+            </div>
+
+            <div className="elite-feature">
+
+              <BedDouble size={30} />
+
+              <h3>Luxury Rooms</h3>
+
+              <p>
+                Beautifully designed rooms with modern comfort
+                and relaxing interiors.
+              </p>
+
+            </div>
+
+          </div>
+
         </div>
       </section>
+
+
+      {/* =====================================
+          3. RESTAURANT EXPERIENCE
+      ===================================== */}
+
+      <section className="elite-restaurant section-padding">
+
+        <div className="elite-container elite-split">
+
+          <div className="elite-restaurant-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
+              alt="Luxury restaurant interior"
+            />
+
+            <div className="elite-image-label">
+              <span>ELITE ESCAPE</span>
+              <strong>Fine Dining Experience</strong>
+            </div>
+
+          </div>
+
+          <div className="elite-restaurant-content">
+
+            <span className="elite-gold-label">
+              CULINARY EXCELLENCE
+            </span>
+
+            <h2>
+              The Art of
+              <br />
+              <i>Exceptional Dining</i>
+            </h2>
+
+            <p>
+              Experience an unforgettable culinary journey.
+              From authentic Indian flavours to delicious
+              multi-cuisine specialties, every meal is
+              prepared to make your dining experience special.
+            </p>
+
+            <ul className="elite-check-list">
+
+              <li>
+                <CheckCircle size={17} />
+                Delicious Multi-Cuisine Food
+              </li>
+
+              <li>
+                <CheckCircle size={17} />
+                Elegant Dining Atmosphere
+              </li>
+
+              <li>
+                <CheckCircle size={17} />
+                Memorable Family Dining
+              </li>
+
+            </ul>
+
+            <Link to="/menu" className="elite-btn-dark">
+              EXPLORE OUR MENU
+              <ArrowRight size={17} />
+            </Link>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          4. MENU SPECIALTIES
+      ===================================== */}
+
+      <section className="elite-food section-padding">
+
+        <div className="elite-container">
+
+          <div className="elite-section-heading center-heading">
+
+            <span>OUR SIGNATURE COLLECTION</span>
+
+            <h2>
+              Discover Our
+              <br />
+              <i>Menu Specialties</i>
+            </h2>
+
+            <p>
+              A wonderful selection of delicious dishes
+              made for every occasion.
+            </p>
+
+          </div>
+
+          <div className="elite-food-grid">
+
+            {foodImages.map((food) => (
+
+              <div className="elite-food-card" key={food.name}>
+
+                <div className="elite-food-image">
+
+                  <img
+                    src={food.image}
+                    alt={food.name}
+                  />
+
+                  <span>{food.category}</span>
+
+                </div>
+
+                <div className="elite-food-info">
+
+                  <h3>{food.name}</h3>
+
+                  <p>{food.description}</p>
+
+                  <Link to="/menu">
+                    VIEW MENU
+                    <ArrowRight size={16} />
+                  </Link>
+
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          5. HOTEL FACILITIES
+      ===================================== */}
+
+      <section className="elite-facilities section-padding">
+
+        <div className="elite-container">
+
+          <div className="elite-section-heading">
+
+            <span>COMFORT IN EVERY DETAIL</span>
+
+            <h2>
+              Facilities &amp;
+              <br />
+              <i>Experiences</i>
+            </h2>
+
+          </div>
+
+          <div className="elite-facility-grid">
+
+            <div className="elite-facility">
+              <Wifi size={30} />
+              <h3>Free Wi-Fi</h3>
+              <p>Stay connected throughout your visit.</p>
+            </div>
+
+            <div className="elite-facility">
+              <Car size={30} />
+              <h3>Parking</h3>
+              <p>Convenient parking for your vehicle.</p>
+            </div>
+
+            <div className="elite-facility">
+              <Coffee size={30} />
+              <h3>Dining</h3>
+              <p>Enjoy wonderful food and hospitality.</p>
+            </div>
+
+            <div className="elite-facility">
+              <BedDouble size={30} />
+              <h3>Comfortable Stay</h3>
+              <p>Relax in beautifully designed rooms.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          6. PREMIUM ROOMS
+      ===================================== */}
+
+      <section className="elite-rooms section-padding">
+
+        <div className="elite-container">
+
+          <div className="elite-room-heading">
+
+            <div className="elite-section-heading">
+
+              <span>STAY IN STYLE</span>
+
+              <h2>
+                Premium
+                <br />
+                <i>Luxury Rooms</i>
+              </h2>
+
+            </div>
+
+            <Link to="/rooms" className="elite-text-link">
+              VIEW ALL ROOMS
+              <ArrowRight size={17} />
+            </Link>
+
+          </div>
+
+          <div className="elite-room-grid">
+
+            {roomList.map((room, index) => (
+
+              <div
+                className="elite-room-card"
+                key={room.id || index}
+              >
+
+                <div className="elite-room-image">
+
+                  <img
+                    src={room.img}
+                    alt={room.name}
+                  />
+
+                  <span className="elite-room-number">
+                    0{index + 1}
+                  </span>
+
+                </div>
+
+                <div className="elite-room-info">
+
+                  <span>ELITE ESCAPE COLLECTION</span>
+
+                  <h3>{room.name}</h3>
+
+                  <div className="elite-room-bottom">
+
+                    <p>
+                      From <strong>{room.price}</strong> / night
+                    </p>
+
+                    <Link
+                      to="/rooms"
+                      aria-label={`View ${room.name}`}
+                    >
+                      <ArrowRight size={20} />
+                    </Link>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          7. EXPERIENCE BANNER
+      ===================================== */}
+
+      <section className="elite-experience">
+
+        <div className="elite-experience-overlay"></div>
+
+        <div className="elite-experience-content">
+
+          <span>YOUR EXPERIENCE BEGINS HERE</span>
+
+          <h2>
+            Make Every Moment
+            <br />
+            <i>Extraordinary</i>
+          </h2>
+
+          <p>
+            Escape the ordinary. Enjoy luxury, comfort
+            and unforgettable hospitality.
+          </p>
+
+          <Link to="/contact" className="elite-btn-gold">
+            BOOK YOUR EXPERIENCE
+            <ArrowRight size={17} />
+          </Link>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          8. GALLERY PREVIEW
+      ===================================== */}
+
+      <section className="elite-gallery section-padding">
+
+        <div className="elite-container">
+
+          <div className="elite-section-heading center-heading">
+
+            <span>CAPTURE THE MOMENTS</span>
+
+            <h2>
+              Explore Our
+              <br />
+              <i>Gallery</i>
+            </h2>
+
+          </div>
+
+          <div className="elite-gallery-grid">
+
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+              alt="Luxury hotel bedroom"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85"
+              alt="Restaurant"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=85"
+              alt="Hotel exterior"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"
+              alt="Fine dining"
+            />
+
+          </div>
+
+          <div className="elite-gallery-link">
+
+            <Link to="/gallery" className="elite-text-link">
+              VIEW FULL GALLERY
+              <ArrowRight size={17} />
+            </Link>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          9. CUSTOMER EXPERIENCE
+      ===================================== */}
+
+      <section className="elite-testimonial section-padding">
+
+        <div className="elite-container">
+
+          <div className="elite-section-heading center-heading">
+
+            <span>GUEST EXPERIENCES</span>
+
+            <h2>
+              Moments That
+              <br />
+              <i>Matter</i>
+            </h2>
+
+          </div>
+
+          <div className="elite-review-card">
+
+            <div className="elite-stars">
+
+              {[1, 2, 3, 4, 5].map((star) => (
+                <Star
+                  key={star}
+                  size={20}
+                  fill="currentColor"
+                />
+              ))}
+
+            </div>
+
+            <h3>Hospitality Beyond Expectations</h3>
+
+            <p>
+              We believe every guest deserves a memorable
+              experience. Your comfort and satisfaction
+              are at the heart of everything we do.
+            </p>
+
+            <span>THE ELITE ESCAPE EXPERIENCE</span>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =====================================
+          10. BOOKING CTA
+          LAST SECTION OF HOMEPAGE
+      ===================================== */}
+
+      <section className="elite-booking">
+
+        <div className="elite-container elite-booking-inner">
+
+          <div>
+
+            <span>PLAN YOUR NEXT EXPERIENCE</span>
+
+            <h2>
+              Ready for a
+              <i> Royal Escape?</i>
+            </h2>
+
+          </div>
+
+          <Link to="/contact" className="elite-btn-dark">
+            BOOK NOW
+            <ArrowRight size={18} />
+          </Link>
+
+        </div>
+
+      </section>
+
+      {/* NO FOOTER HERE */}
+      {/* Footer will come from App.jsx */}
+
     </div>
   );
 }
