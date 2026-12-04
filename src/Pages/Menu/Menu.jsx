@@ -1,701 +1,832 @@
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import './Menu.css';
 
-import React, { useState, useEffect } from "react";
-import "./Menu.css";
-
-const fallbackImage =
-  "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900&q=85";
-
-const dishes = [
+/* ==========================================================================
+   EDITABLE DATA: DISHES & SPICES (10 Dishes with 3D Stage & ₹)
+   ========================================================================== */
+export const DISHES = [
   {
-    id: 1,
-    name: "Truffle Mushroom Pizza",
-    category: "SIGNATURE PIZZA",
-    price: 349,
-    tag: "CHEF'S SPECIAL",
-    description: "Wood-fired pizza topped with truffle sauce, fresh mushrooms and mozzarella cheese.",
-    image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=900&q=85"
+    id: 'biryani',
+    word: 'Biryani',
+    name: 'Dum',
+    accent: 'Biryani',
+    cat: 'Mains',
+    desc: 'Aged basmati layered with saffron-steeped lamb, caramelized shallots, and mint under a sealed dough crust.',
+    price: '₹550',
+    tags: ['Signature', 'Slow-Cooked', 'GF'],
+    hue: '#e0a24a',
+    image: 'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRppwHel-An0vGmfyCOUOCIDm84TNHR_g3Isws8wy3hV1WYC2QcRB-IxV7i_Xk1vk_pK9WsV8P29RAmd8A',
   },
   {
-    id: 2,
-    name: "Smoky Paneer Tikka",
-    category: "INDIAN STARTER",
-    price: 279,
-    tag: "BESTSELLER",
-    description: "Soft paneer cubes marinated in aromatic spices and grilled to perfection.",
-    image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=900&q=85"
+    id: 'makhani',
+    word: 'Makhani',
+    name: 'Butter Chicken',
+    accent: 'Makhani',
+    cat: 'Mains',
+    desc: 'Char-grilled heirloom chicken simmered in velvety San Marzano tomato gravy, cultured butter, and kasuri methi.',
+    price: '₹490',
+    tags: ['Chef’s Pride', 'Rich', 'GF'],
+    hue: '#e4572e',
+    image: 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQPbJ20kXrc45eT6N2VSXmVHnl0ZpvOTIwTn4c0MII5uv40h3WnXXXtPh1HiAgPWKTBpjhQyzPcxeEGoV0',
   },
   {
-    id: 3,
-    name: "Creamy Alfredo Pasta",
-    category: "ITALIAN CLASSIC",
-    price: 329,
-    tag: "POPULAR",
-    description: "Delicious pasta tossed in a rich and creamy Alfredo sauce.",
-    image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=900&q=85"
+    id: 'roganjosh',
+    word: 'Rogan',
+    name: 'Kashmiri Rogan',
+    accent: 'Josh',
+    cat: 'Mains',
+    desc: 'Braised mountain goat slow-cooked with Kashmiri ratan jot, fennel, ginger, and aromatic whole spices.',
+    price: '₹580',
+    tags: ['Royal Recipe', 'Spicy', 'GF'],
+    hue: '#c93b1e',
+    image: 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRgAIL0I57XqTiGhBgxuGOXnNRlC2Q1HvLXqOVJYWgFfVu8aeT_VWs8p8DhTaX0r5-3PzNALLJJtlUqPiE',
   },
   {
-    id: 4,
-    name: "Royal Veg Thali",
-    category: "INDIAN SPECIAL",
-    price: 399,
-    tag: "ROYAL CHOICE",
-    description: "A traditional Indian platter featuring a selection of delicious dishes.",
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=900&q=85"
+    id: 'prawns',
+    word: 'Prawns',
+    name: 'Tandoori',
+    accent: 'Prawns',
+    cat: 'Starters',
+    desc: 'Jumbo coastal tiger prawns marinated in roasted ajwain, hung yogurt, and lime, blistered in the clay oven.',
+    price: '₹620',
+    tags: ['Coastal', 'Tandoor', 'GF'],
+    hue: '#e86a33',
+    image: 'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQ6jEVV53lquKVD9XfeBkEzcTM6XNdkjWcjPXQzmIsV2uNKNqUvdeY2LMRjO-XjmDVi1ymWF-VD2OpK3SM',
   },
   {
-    id: 5,
-    name: "Crispy Mexican Burger",
-    category: "GOURMET BURGER",
-    price: 259,
-    tag: "FAVOURITE",
-    description: "A crispy veggie patty with fresh vegetables and a spicy Mexican sauce.",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=85"
+    id: 'seekh',
+    word: 'Seekh',
+    name: 'Lamb Seekh',
+    accent: 'Kebab',
+    cat: 'Starters',
+    desc: 'Hand-minced mountain lamb skewered with roasted cumin, fresh coriander, ginger, and smoked over white oak.',
+    price: '₹440',
+    tags: ['Tandoor', 'Smoky', 'GF'],
+    hue: '#d96b38',
+    image: 'https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSsqQNVJE4j7CfWJ-yzS_kgkprRmP6AJTclflzYLTcGF_7WqRDmn1V2WEzpt0ymVfDtIFVxaogAheKw71w',
   },
   {
-    id: 6,
-    name: "Chocolate Lava Cake",
-    category: "SIGNATURE DESSERT",
-    price: 199,
-    tag: "SWEET SPECIAL",
-    description: "A rich chocolate cake with a warm, soft chocolate centre.",
-    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900&q=85"
+    id: 'tikka',
+    word: 'Tikka',
+    name: 'Paneer',
+    accent: 'Tikka',
+    cat: 'Starters',
+    desc: 'House-pressed cottage cheese marinated in hung yogurt, Kashmiri chili, and ajwain, blistered with charred peppers.',
+    price: '₹360',
+    tags: ['Vegetarian', 'Tandoor', 'GF'],
+    hue: '#e87a24',
+    image: 'https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTUTPP4kk8gvAtL5Kn3FyViETwX-1lvu40OBjknSbLOhcc3PrbUQ0gU5oQo2HnnSx-EEYrqsG6rPTlKyAY',
   },
   {
-    id: 7,
-    name: "Peri Peri French Fries",
-    category: "CRISPY STARTER",
-    price: 179,
-    tag: "SPICY SPECIAL",
-    description: "Golden crispy fries tossed with a delicious peri peri seasoning.",
-    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=900&q=85"
+    id: 'naan',
+    word: 'Naan',
+    name: 'Garlic Butter',
+    accent: 'Naan',
+    cat: 'Breads',
+    desc: 'Leavened clay-oven flatbread brushed with roasted confit garlic ghee, flaky sea salt, and toasted nigella seeds.',
+    price: '₹110',
+    tags: ['Vegetarian', 'Freshly Baked'],
+    hue: '#d4a359',
+    image: 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSTtKboocnYNPnqKRKrzbXKj977oeNfu7HdnJpwJVtD9bZMtITWC_MfKfE2q0T05OLBKVLpFz6sU26qISk',
   },
   {
-    id: 8,
-    name: "Malai Kofta Curry",
-    category: "INDIAN MAIN COURSE",
-    price: 329,
-    tag: "CHEF'S SPECIAL",
-    description: "Soft kofta dumplings served in a rich and creamy Indian gravy.",
-    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=900&q=85"
+    id: 'dal',
+    word: 'Dal',
+    name: 'Black Dal',
+    accent: 'Makhani',
+    cat: 'Sides',
+    desc: 'Whole urad lentils simmered 24 hours over dying tandoor embers, finished with white butter and cream swirl.',
+    price: '₹340',
+    tags: ['24-Hour Simmer', 'Vegetarian', 'GF'],
+    hue: '#a84a28',
+    image: 'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSErK8C2Lk7RTXTGfw_UwCvqSSqERI39EXBukXP7n5SQ2GZ88hdRUB-bW-g3V5H5w7hvomXLPRSyZTsbwU',
   },
   {
-    id: 9,
-    name: "Classic Margherita Pizza",
-    category: "SIGNATURE PIZZA",
-    price: 299,
-    tag: "CLASSIC FAVOURITE",
-    description: "Classic pizza topped with fresh tomatoes, mozzarella and basil.",
-    image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&q=85"
+    id: 'kulfi',
+    word: 'Kulfi',
+    name: 'Saffron',
+    accent: 'Kulfi',
+    cat: 'Desserts',
+    desc: 'Dense, slow-reduced cardamom milk gelato infused with Pampore saffron threads, crushed pistachios, and rose petals.',
+    price: '₹240',
+    tags: ['Vegetarian', 'Cold', 'GF'],
+    hue: '#f2b84b',
+    image: 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRMB651xxU2g8G5Hy3-uubS7ZU4jOzNJNqB8CA2HebdPuG_spqmeiHIzFk8P0npzXO7p6S9dGN8LOt8a6A',
   },
   {
-    id: 10,
-    name: "Sizzling Brownie",
-    category: "SIGNATURE DESSERT",
-    price: 249,
-    tag: "MUST TRY",
-    description: "Warm chocolate brownie served with a delicious dessert topping.",
-    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900&q=85"
+    id: 'icecream',
+    word: 'Gelato',
+    name: 'Artisanal',
+    accent: 'Ice Cream',
+    cat: 'Desserts',
+    desc: 'Hand-churned Madagascar vanilla bean and Belgian dark cocoa scoops served with roasted hazelnut praline.',
+    price: '₹260',
+    tags: ['Vegetarian', 'Chilled', 'GF'],
+    hue: '#d99b52',
+    image: 'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcScfXjvHK8MKuvOWkOVSq9eUsvmSrY7dqqbBZPGlJ0mkWxE8tkQ63X3i75k6tp0pSkJ0gE5Vm_egZ-39ao',
   },
-  {
-    id: 11,
-    name: "Mango Cheesecake",
-    category: "SIGNATURE DESSERT",
-    price: 229,
-    tag: "SEASONAL SPECIAL",
-    description: "Smooth and creamy cheesecake with a sweet mango topping.",
-    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=900&q=85"
-  },
-  {
-    id: 12,
-    name: "Veg Hakka Noodles",
-    category: "CHINESE SPECIAL",
-    price: 219,
-    tag: "POPULAR",
-    description: "Stir-fried noodles tossed with fresh vegetables and Chinese sauces.",
-    image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=900&q=85"
-  },
-  {
-    id: 13,
-    name: "Strawberry Milkshake",
-    category: "COLD BEVERAGE",
-    price: 159,
-    tag: "REFRESHING",
-    description: "A chilled and creamy strawberry milkshake made with sweet strawberries.",
-    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=900&q=85"
-  },
-  {
-    id: 14,
-    name: "Paneer Butter Masala",
-    category: "INDIAN MAIN COURSE",
-    price: 349,
-    tag: "BESTSELLER",
-    description: "Fresh paneer cooked in a rich tomato, butter and cream gravy.",
-    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=900&q=85"
-  },
-  {
-    id: 15,
-    name: "Royal Hyderabadi Veg Dum Biryani",
-    category: "SIGNATURE BIRYANI",
-    price: 329,
-    tag: "CHEF'S SPECIAL",
-    description: "Fragrant basmati rice layered with fresh vegetables, saffron and authentic Hyderabadi spices.",
-    image: "https://cdn.craftmymeals.com/recipes/hyderabadi-vegetable-biryani.webp"
-  },
-  {
-    id: 16,
-    name: "Paneer Tikka Biryani",
-    category: "SIGNATURE BIRYANI",
-    price: 349,
-    tag: "BESTSELLER",
-    description: "Aromatic basmati rice combined with smoky paneer tikka and traditional biryani masala.",
-    image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=900&q=85"
-  },
-  {
-    id: 17,
-    name: "Gujarati Royal Thali",
-    category: "INDIAN SPECIAL",
-    price: 399,
-    tag: "ROYAL CHOICE",
-    description: "A traditional Gujarati feast with delicious curries, dal, kadhi, rotis, rice and accompaniments.",
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=900&q=85"
-  },
-  {
-    id: 18,
-    name: "Punjabi Special Thali",
-    category: "INDIAN SPECIAL",
-    price: 449,
-    tag: "POPULAR",
-    description: "A rich Punjabi platter featuring paneer curry, dal makhani, naan, rice and tasty sides.",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=85"
-  },
-  {
-  id: 19,
-  name: "Veg Dum Biryani",
-  category: "SIGNATURE BIRYANI",
-  price: 299,
-  tag: "MUST TRY",
-  description: "Slow-cooked basmati rice with fresh vegetables, herbs and aromatic Indian spices.",
-  image: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto/FOOD_CATALOG/IMAGES/CMS/2025/5/8/fa70ff7c-e8d6-4e28-a258-4c94cf397f8c_349e2414-51ab-4d17-9e6f-26e14068f47f.jpg"
-},
-  {
-    id: 20,
-    name: "Classic Vanilla Ice Cream",
-    category: "ICE CREAM",
-    price: 99,
-    tag: "CLASSIC FAVOURITE",
-    description: "Smooth and creamy vanilla ice cream made with a rich milky flavour.",
-    image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=900&q=85"
-  },
-  {
-    id: 21,
-    name: "Belgian Chocolate Ice Cream",
-    category: "ICE CREAM",
-    price: 149,
-    tag: "CHOCOLATE SPECIAL",
-    description: "Rich Belgian chocolate ice cream with a deep and delicious cocoa taste.",
-    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900&q=85"
-  },
-  {
-    id: 22,
-    name: "Strawberry Ice Cream",
-    category: "ICE CREAM",
-    price: 129,
-    tag: "FRUITY DELIGHT",
-    description: "Sweet and refreshing strawberry ice cream with a fruity flavour.",
-    image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=900&q=85"
-  },
-  {
-  id: 23,
-  name: "Mango Ice Cream",
-  category: "ICE CREAM",
-  price: 139,
-  tag: "SEASONAL SPECIAL",
-  description: "Creamy mango ice cream prepared with a delicious tropical mango flavour.",
-  image: "https://www.coldlove.in/cdn/shop/products/fresh-mango-ice-cream-coldlove.jpg?v=1690349373&width=1445"
-},
-{
-    id: 31,
-    name: "Pesto Paneer Pizza",
-    category: "SIGNATURE PIZZA",
-    price: 379,
-    tag: "MUST TRY",
-    description: "Italian pesto sauce, paneer, mozzarella and fresh basil."
-  },
-  {
-    id: 24,
-    name: "Pistachio Ice Cream",
-    category: "ICE CREAM",
-    price: 159,
-    tag: "ROYAL SPECIAL",
-    description: "Delicious pistachio ice cream with a nutty flavour and creamy texture.",
-    image: "https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?w=900&q=85"
-  },
-  {
-    id: 25,
-    name: "Butterscotch Crunch",
-    category: "ICE CREAM",
-    price: 129,
-    tag: "BESTSELLER",
-    description: "Creamy butterscotch ice cream with crunchy caramel pieces.",
-    image: "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=900&q=85"
-  },
-  {
-    id: 26,
-    name: "Cookies and Cream",
-    category: "ICE CREAM",
-    price: 149,
-    tag: "MUST TRY",
-    description: "Creamy vanilla ice cream blended with delicious chocolate cookie pieces.",
-    image: "https://images.unsplash.com/photo-1560008581-09826d1de69e?w=900&q=85"
-  },
-  {
-  id: 27,
-  name: "Kesar Pista Kulfi",
-  category: "ICE CREAM",
-  price: 119,
-  tag: "INDIAN SPECIAL",
-  description: "Traditional Indian kulfi flavoured with saffron, milk and crunchy pistachios.",
-  image: "https://static.toiimg.com/photo/84786580.cms"
-}
 ];
 
-// Sort all dishes alphabetically
-const sortedDishes = [...dishes].sort((a, b) =>
-  a.name.localeCompare(b.name)
-);
-
-// Keep ICE CREAM last in category order
-const categories = [
-  ...new Set(dishes.map((dish) => dish.category))
+const SPICES = [
+  {
+    name: 'Pampore Saffron',
+    origin: 'Kashmir Valley',
+    note: 'Honeyed floral aroma, deep crimson-gold infusion.',
+    colors: ['#e0a24a', '#e4572e', '#f5c767', '#8c2d19'],
+  },
+  {
+    name: 'Tellicherry Pepper',
+    origin: 'Malabar Coast',
+    note: 'Extra-large berries roasted until woody, bright, and sharp.',
+    colors: ['#3d2e24', '#8f6d4f', '#1c140f', '#c29258'],
+  },
+  {
+    name: 'Green Cardamom',
+    origin: 'Idukki Hills',
+    note: 'Eucalyptus lift and sweet citrus oils released on stone.',
+    colors: ['#7d9c5a', '#c5d68f', '#3b4f27', '#e0a24a'],
+  },
+  {
+    name: 'Kashmiri Chili',
+    origin: 'Srinagar',
+    note: 'Vibrant ruby hue with gentle warmth and sun-dried fruit notes.',
+    colors: ['#d63a22', '#e4572e', '#6e1409', '#f08243'],
+  },
+  {
+    name: 'Black Cumin',
+    origin: 'Himachal',
+    note: 'Earthy, nutty, slightly smoky undertones toasted in cast iron.',
+    colors: ['#59412c', '#9e764d', '#24180e', '#d1a36e'],
+  },
+  {
+    name: 'Mace Blade',
+    origin: 'Kerala',
+    note: 'Lacy amber aril offering delicate nutmeg warmth and perfume.',
+    colors: ['#d97b38', '#f0a868', '#7d3912', '#e0a24a'],
+  },
+  {
+    name: 'Star Anise',
+    origin: 'Eastern Himalayas',
+    note: 'Sweet licorice depth that anchors long-simmered broths.',
+    colors: ['#633219', '#a65e38', '#291207', '#d48c55'],
+  },
 ];
 
-function FoodImage({ src, alt }) {
-  const [imageSrc, setImageSrc] = useState(src || fallbackImage);
+const MARQUEE_WORDS = [
+  'Ghee',
+  'Kewra',
+  'Saffron',
+  'Tandoor',
+  'Dum',
+  'Cardamom',
+  'Charcoal',
+  'Kasuri',
+];
+
+const CATEGORIES = ['All', 'Starters', 'Mains', 'Breads', 'Sides', 'Desserts'];
+
+const STORY_TEXT =
+  'Before dawn breaks over the courtyard, our clay ovens are fed with seasoned white oak. Copper degs are sealed with hand-rolled dough, trapping steam, saffron, and marrow inside—because true flavor cannot be hurried; it must be coaxed one quiet hour at a time.';
+
+/* ==========================================================================
+   HELPER COMPONENT: LETTER-BY-LETTER REVEAL HEADING
+   ========================================================================== */
+function SplitHeading({ text, italicWord, className = '', triggerOnMount = false }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(triggerOnMount);
 
   useEffect(() => {
-    setImageSrc(src || fallbackImage);
-  }, [src]);
+    if (triggerOnMount) return;
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [triggerOnMount]);
+
+  let charIndex = 0;
+
+  const renderChars = (str, isItalic = false) =>
+    str.split('').map((ch, idx) => {
+      const delay = charIndex * 0.032;
+      charIndex += 1;
+      return (
+        <span
+          key={`${isItalic ? 'i' : 'u'}-${idx}`}
+          className={`ee-char ${isItalic ? 'ee-char--italic' : ''}`}
+          style={{ transitionDelay: `${delay}s` }}
+          aria-hidden="true"
+        >
+          {ch === ' ' ? '\u00A0' : ch}
+        </span>
+      );
+    });
 
   return (
-    <img
-      src={imageSrc}
-      alt={alt}
-      loading="lazy"
-      onError={() => setImageSrc(fallbackImage)}
-    />
+    <span
+      ref={ref}
+      className={`ee-split-heading ${visible ? 'is-visible' : ''} ${className}`}
+      aria-label={`${text} ${italicWord || ''}`.trim()}
+    >
+      {renderChars(text, false)}
+      {italicWord && (
+        <>
+          {' '}
+          {renderChars(italicWord, true)}
+        </>
+      )}
+    </span>
   );
 }
 
-function Menu() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [cart, setCart] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+/* ==========================================================================
+   HELPER COMPONENT: 3D DISH PHOTOGRAPHY + FALLBACK
+   ========================================================================== */
+function DishArt({ dish, className = '' }) {
+  const [imgFailed, setImgFailed] = useState(false);
 
-  const activeDish = sortedDishes[activeIndex];
-
-  const filteredDishes = sortedDishes.filter((dish) => {
-    const search = searchTerm.toLowerCase().trim();
-
+  if (dish.image && !imgFailed) {
     return (
-      dish.name.toLowerCase().includes(search) ||
-      dish.category.toLowerCase().includes(search) ||
-      dish.description.toLowerCase().includes(search) ||
-      dish.tag.toLowerCase().includes(search)
+      <div className={`ee-dish-art ee-dish-art--photo ${className}`}>
+        <div className="ee-dish-3d-plate">
+          <div className="ee-dish-photo-ring">
+            <img
+              src={dish.image}
+              alt={`${dish.name} ${dish.accent}`}
+              onError={() => setImgFailed(true)}
+              loading="lazy"
+            />
+          </div>
+          <div className="ee-dish-3d-rim" aria-hidden="true" />
+        </div>
+      </div>
     );
-  });
+  }
 
-  const visibleCategories = categories.filter((category) =>
-    filteredDishes.some((dish) => dish.category === category)
+  const label = `Top-down illustration of ${dish.name} ${dish.accent}`;
+
+  return (
+    <div className={`ee-dish-art ${className}`}>
+      <div className="ee-dish-3d-plate">
+        <svg viewBox="0 0 320 320" role="img" aria-label={label}>
+          <defs>
+            <radialGradient id={`ee-fallback-${dish.id}`} cx="45%" cy="45%" r="55%">
+              <stop offset="0%" stopColor={dish.hue} />
+              <stop offset="75%" stopColor="#3b2012" />
+              <stop offset="100%" stopColor="#140b07" />
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="134" fill="#1c1512" stroke="#b87a3d" strokeWidth="4" />
+          <circle cx="160" cy="160" r="118" fill={`url(#ee-fallback-${dish.id})`} />
+          <circle cx="160" cy="160" r="88" fill="none" stroke="#f4ead8" strokeWidth="1.5" strokeDasharray="6 8" opacity="0.4" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   MAIN EXPORTED COMPONENT
+   ========================================================================== */
+export default function Menu() {
+  const stageRef = useRef(null);
+  const storyRef = useRef(null);
+  const reserveBtnRef = useRef(null);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [stageProgress, setStageProgress] = useState(0);
+  const [storyProgress, setStoryProgress] = useState(0);
+
+  const [activeSpice, setActiveSpice] = useState(0);
+  const [selectedCat, setSelectedCat] = useState('All');
+  const [hoveredDish, setHoveredDish] = useState(null);
+  const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
+  const [reservedToast, setReservedToast] = useState(false);
+
+  const rootRef = useRef(null);
+  const mouseTarget = useRef({ x: 0, y: 0, nx: 0, ny: 0 });
+  const mouseCurrent = useRef({ x: 0, y: 0, nx: 0, ny: 0 });
+
+  const heroParticles = useMemo(
+    () =>
+      Array.from({ length: 18 }, (_, i) => ({
+        left: `${(i * 19 + 7) % 94}%`,
+        delay: `${(i * 0.45) % 5}s`,
+        duration: `${4 + (i % 4) * 1.3}s`,
+        size: `${3 + (i % 4)}px`,
+      })),
+    []
   );
 
-  const nextDish = () => {
-    setActiveIndex((prev) => (prev + 1) % sortedDishes.length);
-  };
+  const stageParticles = useMemo(
+    () =>
+      Array.from({ length: 16 }, (_, i) => ({
+        left: `${12 + ((i * 23) % 76)}%`,
+        delay: `${(i * 0.38) % 4}s`,
+        duration: `${3.5 + (i % 3) * 1.4}s`,
+        isSteam: i % 3 === 0,
+      })),
+    []
+  );
 
-  const prevDish = () => {
-    setActiveIndex((prev) =>
-      prev === 0 ? sortedDishes.length - 1 : prev - 1
-    );
-  };
+  const storyWords = useMemo(() => STORY_TEXT.split(' '), []);
 
+  const filteredDishes = useMemo(() => {
+    if (selectedCat === 'All') return DISHES;
+    return DISHES.filter((d) => d.cat === selectedCat);
+  }, [selectedCat]);
+
+  /* ------------------------------------------------------------------------
+     SCROLL LISTENER (rAF-throttled for pinned Stage & Story word reveal)
+     ------------------------------------------------------------------------ */
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % sortedDishes.length);
-    }, 5000);
+    let ticking = false;
 
-    return () => clearInterval(interval);
-  }, []);
+    const updateScroll = () => {
+      const vh = window.innerHeight;
 
-  const addToCart = (dish) => {
-    setCart((previous) => {
-      const existing = previous.find((item) => item.id === dish.id);
+      if (stageRef.current) {
+        const rect = stageRef.current.getBoundingClientRect();
+        const totalScrollable = rect.height - vh;
+        if (totalScrollable > 0) {
+          const raw = -rect.top / totalScrollable;
+          const clamped = Math.max(0, Math.min(1, raw));
+          setStageProgress(clamped);
 
-      if (existing) {
-        return previous.map((item) =>
-          item.id === dish.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
+          const idx = Math.min(
+            DISHES.length - 1,
+            Math.floor(clamped * DISHES.length)
+          );
+          setActiveIndex(idx);
+        }
       }
 
-      return [...previous, { ...dish, quantity: 1 }];
-    });
+      if (storyRef.current) {
+        const sRect = storyRef.current.getBoundingClientRect();
+        const sTotal = sRect.height - vh;
+        if (sTotal > 0) {
+          const sRaw = -sRect.top / sTotal;
+          setStoryProgress(Math.max(0, Math.min(1, sRaw)));
+        }
+      }
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  /* ------------------------------------------------------------------------
+     MOUSE GLOW & 3D PARALLAX LOOP
+     ------------------------------------------------------------------------ */
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const onMouseMove = (e) => {
+      mouseTarget.current.x = e.clientX;
+      mouseTarget.current.y = e.clientY;
+      mouseTarget.current.nx = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseTarget.current.ny = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+
+    let rafId;
+    const animateMouse = () => {
+      const lerp = 0.12;
+      mouseCurrent.current.x += (mouseTarget.current.x - mouseCurrent.current.x) * lerp;
+      mouseCurrent.current.y += (mouseTarget.current.y - mouseCurrent.current.y) * lerp;
+      mouseCurrent.current.nx += (mouseTarget.current.nx - mouseCurrent.current.nx) * lerp;
+      mouseCurrent.current.ny += (mouseTarget.current.ny - mouseCurrent.current.ny) * lerp;
+
+      if (rootRef.current) {
+        rootRef.current.style.setProperty('--mx', `${mouseCurrent.current.x}px`);
+        rootRef.current.style.setProperty('--my', `${mouseCurrent.current.y}px`);
+        rootRef.current.style.setProperty('--px', `${mouseCurrent.current.nx.toFixed(3)}`);
+        rootRef.current.style.setProperty('--py', `${mouseCurrent.current.ny.toFixed(3)}`);
+      }
+      rafId = window.requestAnimationFrame(animateMouse);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    rafId = window.requestAnimationFrame(animateMouse);
+
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  /* ------------------------------------------------------------------------
+     MAGNETIC BUTTON HANDLERS
+     ------------------------------------------------------------------------ */
+  const handleMagneticMove = (e) => {
+    const btn = reserveBtnRef.current;
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    btn.style.transform = `translate3d(${dx * 0.25}px, ${dy * 0.35}px, 18px)`;
   };
 
-  const updateQuantity = (id, change) => {
-    setCart((previous) =>
-      previous
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity + change }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
+  const handleMagneticLeave = () => {
+    if (reserveBtnRef.current) {
+      reserveBtnRef.current.style.transform = 'translate3d(0px, 0px, 0px)';
+    }
   };
 
-  const cartCount = cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
-
-  const cartTotal = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
-  const goToCategory = (id) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+  const scrollToDish = (idx) => {
+    if (!stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const totalScrollable = rect.height - window.innerHeight;
+    const targetScroll = sectionTop + ((idx + 0.15) / DISHES.length) * totalScrollable;
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   };
+
+  const currentDish = DISHES[activeIndex];
+  const scrollRotation = (stageProgress * 120 - 20).toFixed(1);
 
   return (
-    <main className="rotunda-menu">
+    <div ref={rootRef} className="ee-menu-root">
+      <div className="ee-cursor-glow" aria-hidden="true" />
 
-      {/* HERO */}
+      {/* ====================================================================
+          1. HERO SECTION
+          ==================================================================== */}
+      <header className="ee-hero">
+        <div className="ee-hero-plate ee-3d-plate-ring" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="185" fill="none" stroke="currentColor" strokeWidth="1" />
+            <circle cx="200" cy="200" r="145" fill="none" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 8" />
+            <circle cx="200" cy="200" r="95" fill="none" stroke="currentColor" strokeWidth="0.5" />
+          </svg>
+        </div>
 
-      <section className="rotunda-hero">
-        <div className="menu-heading">
-          <span className="heading-small">
-            AN EXPERIENCE OF FINE DINING
-          </span>
+        <div className="ee-particles" aria-hidden="true">
+          {heroParticles.map((p, i) => (
+            <span
+              key={i}
+              className="ee-ember"
+              style={{
+                left: p.left,
+                animationDelay: p.delay,
+                animationDuration: p.duration,
+                width: p.size,
+                height: p.size,
+              }}
+            />
+          ))}
+        </div>
 
-          <h1>
-            A World of <span>FLAVOUR</span>
+        <div className="ee-hero-inner">
+          <p className="ee-eyebrow">ELITE ESCAPE • CULINARY ATELIER</p>
+          <h1 className="ee-hero-title">
+            <SplitHeading text="The" italicWord="menu" triggerOnMount />
           </h1>
-
-          <p>
-            Discover extraordinary dishes, crafted with passion
-            and served with love.
+          <p className="ee-hero-sub">
+            One dish per breath. Slow-fired over white oak, sealed in copper, and served at the peak of aroma.
           </p>
         </div>
 
-        <div className="food-showcase">
-          <div className="dish-details">
-            <span className="dish-number">
-              {String(activeIndex + 1).padStart(2, "0")} / 27
+        <div className="ee-scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <div className="ee-drip-line" />
+        </div>
+      </header>
+
+      {/* ====================================================================
+          2. INFINITE MARQUEE BAND
+          ==================================================================== */}
+      <div className="ee-marquee" aria-label="Signature ingredients">
+        <div className="ee-marquee-track">
+          {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((word, idx) => (
+            <span key={idx} className="ee-marquee-item">
+              <span className="ee-marquee-word">{word}</span>
+              <span className="ee-marquee-star" aria-hidden="true">✦</span>
             </span>
+          ))}
+        </div>
+      </div>
 
-            <div className="dish-line"></div>
+      {/* ====================================================================
+          3. DISH STAGE ("ONE DISH PER BREATH" PINNED 3D SEQUENCE)
+          ==================================================================== */}
+      <section
+        ref={stageRef}
+        className="ee-stage-wrapper"
+        style={{ height: `${DISHES.length * 100}vh` }}
+        aria-label="Featured dishes showcase"
+      >
+        <div
+          className="ee-stage-sticky"
+          style={{
+            '--dish-hue': currentDish.hue,
+            '--scroll-rot': `${scrollRotation}deg`,
+          }}
+        >
+          <div className="ee-stage-glow" aria-hidden="true" />
 
-            <span className="dish-category">
-              {activeDish.category}
-            </span>
-
-            <h2>{activeDish.name}</h2>
-
-            <p className="dish-description">
-              {activeDish.description}
-            </p>
-
-            <span className="dish-tag">
-              ✦ {activeDish.tag}
-            </span>
-
-            <div className="dish-bottom">
-              <h3>₹{activeDish.price}</h3>
-
-              <button onClick={() => addToCart(activeDish)}>
-                ADD TO ORDER <span>↗</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="platter-area">
-            <div className="platter-glow"></div>
-
-            <div className="platter">
-              <div className="platter-inner">
-                <FoodImage
-                  key={activeDish.id}
-                  src={activeDish.image}
-                  alt={activeDish.name}
-                />
-              </div>
-            </div>
-
-            <span className="floating-star star-one">✦</span>
-            <span className="floating-star star-two">✧</span>
-          </div>
-
-          <div className="dish-preview-list">
-            {sortedDishes.map((dish, index) => (
-              <button
-                key={dish.id}
-                className={`preview-item ${
-                  activeIndex === index ? "selected" : ""
-                }`}
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Show ${dish.name}`}
-              >
-                <FoodImage src={dish.image} alt={dish.name} />
-              </button>
+          <div className="ee-particles" aria-hidden="true">
+            {stageParticles.map((p, i) => (
+              <span
+                key={i}
+                className={p.isSteam ? 'ee-steam' : 'ee-ember'}
+                style={{
+                  left: p.left,
+                  animationDelay: p.delay,
+                  animationDuration: p.duration,
+                }}
+              />
             ))}
           </div>
-        </div>
 
-        <div className="slider-footer">
-          <div className="slider-counter">
-            <span>{String(activeIndex + 1).padStart(2, "0")}</span>
-
-            <div className="progress-track">
-              <div
-                className="progress-fill"
-                style={{
-                  width: `${((activeIndex + 1) / sortedDishes.length) * 100}%`
-                }}
-              ></div>
-            </div>
-
-            <span>27</span>
-          </div>
-
-          <div className="slider-controls">
-            <button onClick={prevDish} aria-label="Previous dish">
-              ←
-            </button>
-
-            <button onClick={nextDish} aria-label="Next dish">
-              →
-            </button>
-          </div>
-
-          <span className="slider-caption">
-            DISCOVER OUR SIGNATURE COLLECTION
-          </span>
-        </div>
-      </section>
-
-      {/* COMPLETE MENU */}
-
-      <section className="all-menu-section" id="all-menu">
-        <div className="all-menu-heading">
-          <span>EXPLORE OUR COLLECTION</span>
-
-          <h2>
-            Our <strong>Delicious Menu</strong>
-          </h2>
-
-          <p>
-            Discover our carefully prepared selection of signature dishes.
-          </p>
-        </div>
-
-        {/* SEARCH */}
-
-        <div className="menu-search-wrapper">
-          <div className="menu-search-box">
-            <span className="search-icon">⌕</span>
-
-            <input
-              type="search"
-              placeholder="Search dishes, categories or flavours..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              aria-label="Search menu"
-            />
-
-            {searchTerm && (
-              <button
-                className="clear-search"
-                onClick={() => setSearchTerm("")}
-              >
-                ✕
-              </button>
-            )}
-          </div>
-
-          <p className="search-result-count">
-            {searchTerm
-              ? `${filteredDishes.length} dish(es) found`
-              : `${dishes.length} delicious dishes available`}
-          </p>
-        </div>
-
-        {/* CATEGORY FILTER */}
-
-        <div className="category-filter">
-          {visibleCategories.map((category) => (
-            <button
-              key={category}
-              onClick={() => {
-                const categoryIndex = categories.indexOf(category);
-                goToCategory(`menu-category-${categoryIndex}`);
-              }}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        {/* CATEGORY-WISE MENU */}
-
-        {visibleCategories.length > 0 ? (
-          visibleCategories.map((category) => {
-            const categoryIndex = categories.indexOf(category);
-
-            const categoryDishes = filteredDishes
-              .filter((dish) => dish.category === category)
-              .sort((a, b) => a.name.localeCompare(b.name));
-
-            return (
-              <section
-                className="separate-menu-category"
-                id={`menu-category-${categoryIndex}`}
-                key={category}
-              >
-                <div className="separate-category-heading">
-                  <div>
-                    <span>
-                      ✦ CATEGORY {String(categoryIndex + 1).padStart(2, "0")}
-                    </span>
-
-                    <h2>
-                      {category === "ICE CREAM"
-                        ? "Ice Cream Collection"
-                        : category}
-                    </h2>
-                  </div>
-
-                  <p>{categoryDishes.length} Delicious Items</p>
-                </div>
-
-                <div className="all-menu-grid">
-                  {categoryDishes.map((dish) => (
-                    <article className="menu-card" key={dish.id}>
-                      <div className="menu-card-image">
-                        <FoodImage
-                          src={dish.image}
-                          alt={dish.name}
-                        />
-
-                        <span className="menu-card-tag">
-                          {dish.tag}
-                        </span>
-                      </div>
-
-                      <div className="menu-card-content">
-                        <span className="menu-card-category">
-                          {dish.category}
-                        </span>
-
-                        <h3>{dish.name}</h3>
-
-                        <p>{dish.description}</p>
-
-                        <div className="menu-card-bottom">
-                          <strong>₹{dish.price}</strong>
-
-                          <button onClick={() => addToCart(dish)}>
-                            ADD +
-                          </button>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            );
-          })
-        ) : (
-          <div className="no-menu-results">
-            <span>⌕</span>
-            <h3>No dishes found</h3>
-
-            <p>
-              We couldn't find a dish matching "{searchTerm}".
-              Try another food name or category.
-            </p>
-
-            <button onClick={() => setSearchTerm("")}>
-              VIEW ALL DISHES
-            </button>
-          </div>
-        )}
-      </section>
-
-      {/* CART SUMMARY */}
-
-      <section className="menu-cart-section">
-        <div>
-          <span>✦ YOUR ROYAL SELECTION</span>
-          <h2>{cartCount} Items Selected</h2>
-          <p>Enjoy your favourite dishes.</p>
-        </div>
-
-        <div className="cart-summary">
-          <strong>₹{cartTotal}</strong>
-
-          <button onClick={() => setCart([])}>
-            CLEAR CART
-          </button>
-        </div>
-      </section>
-
-      {/* CART ITEMS */}
-
-      {cart.length > 0 && (
-        <section className="cart-items-section">
-          <h3>Your Selected Dishes</h3>
-
-          {cart.map((item) => (
-            <div className="cart-item" key={item.id}>
-              <span>{item.name}</span>
-
-              <div className="quantity-controls">
-                <button
-                  onClick={() => updateQuantity(item.id, -1)}
-                  aria-label={`Remove one ${item.name}`}
-                >
-                  −
-                </button>
-
-                <strong>{item.quantity}</strong>
-
-                <button
-                  onClick={() => updateQuantity(item.id, 1)}
-                  aria-label={`Add one ${item.name}`}
-                >
-                  +
-                </button>
+          <div className="ee-stage-grid">
+            {/* Left Column: Flipping 3D Number & Copy */}
+            <div className="ee-stage-info">
+              <div className="ee-stage-counter" aria-live="polite">
+                <span key={currentDish.id} className="ee-counter-flip">
+                  {String(activeIndex + 1).padStart(2, '0')}
+                </span>
+                <span className="ee-counter-total">
+                  /{String(DISHES.length).padStart(2, '0')}
+                </span>
               </div>
 
-              <strong>₹{item.price * item.quantity}</strong>
+              <div key={`info-${currentDish.id}`} className="ee-stage-copy">
+                <span className="ee-stage-cat">{currentDish.cat}</span>
+                <h2 className="ee-stage-title">
+                  {currentDish.name} <em>{currentDish.accent}</em>
+                </h2>
+                <p className="ee-stage-desc">{currentDish.desc}</p>
+
+                <div className="ee-stage-meta">
+                  <span className="ee-stage-price">{currentDish.price}</span>
+                  <div className="ee-stage-tags">
+                    {currentDish.tags.map((tag) => (
+                      <span key={tag} className="ee-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-          ))}
-        </section>
-      )}
 
-      {/* FOOTER */}
+            {/* Center Column: 3D Tilt + Floating Dish Photo */}
+            <div className="ee-stage-center">
+              <div key={`art-${currentDish.id}`} className="ee-dish-float-wrap">
+                <div className="ee-dish-parallax">
+                  <DishArt dish={currentDish} />
+                </div>
+              </div>
+            </div>
 
-      <footer className="menu-footer">
-        <span>✦ THE ROYAL TABLE ✦</span>
-        <p>CRAFTED WITH PASSION · SERVED WITH LOVE</p>
-      </footer>
-    </main>
+            {/* Right Column: Mini Index Navigation */}
+            <nav className="ee-stage-index" aria-label="Dish sequence navigation">
+              {DISHES.map((d, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className={`ee-index-btn ${isActive ? 'is-active' : ''}`}
+                    onClick={() => scrollToDish(idx)}
+                    aria-current={isActive ? 'step' : undefined}
+                  >
+                    <span className="ee-index-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="ee-index-line" />
+                    <span className="ee-index-label">{d.word}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Bottom Giant Gold-Gradient 3D Word */}
+          <div className="ee-giant-word-wrap" aria-hidden="true">
+            <div key={`word-${currentDish.id}`} className="ee-giant-word">
+              {currentDish.word.split('').map((char, idx) => (
+                <span
+                  key={idx}
+                  className="ee-giant-letter"
+                  style={{ animationDelay: `${idx * 0.045}s` }}
+                >
+                  {char}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="ee-stage-progress" aria-hidden="true">
+            <div
+              className="ee-stage-progress-fill"
+              style={{ transform: `scaleX(${stageProgress})` }}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          4. STORY SECTION (PINNED WORD-BY-WORD LIGHT-UP)
+          ==================================================================== */}
+      <section ref={storyRef} className="ee-story-wrapper" aria-label="Culinary philosophy">
+        <div className="ee-story-sticky">
+          <div className="ee-story-container">
+            <span className="ee-eyebrow">THE CRAFT OF PATIENCE</span>
+            <p className="ee-story-text">
+              {storyWords.map((word, idx) => {
+                const threshold = idx / storyWords.length;
+                const lit = storyProgress >= threshold * 0.92;
+                return (
+                  <span
+                    key={idx}
+                    className={`ee-story-word ${lit ? 'is-lit' : ''}`}
+                  >
+                    {word}{' '}
+                  </span>
+                );
+              })}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          5. SPICES SECTION
+          ==================================================================== */}
+      <section className="ee-spices" aria-label="House-toasted spices">
+        <div className="ee-container">
+          <h2 className="ee-section-heading">
+            <SplitHeading text="Seven spices." italicWord="Toasted every morning." />
+          </h2>
+
+          <div className="ee-spices-layout">
+            <ul className="ee-spice-list">
+              {SPICES.map((spice, idx) => {
+                const isSelected = idx === activeSpice;
+                return (
+                  <li key={spice.name}>
+                    <button
+                      type="button"
+                      className={`ee-spice-item ${isSelected ? 'is-active' : ''}`}
+                      onMouseEnter={() => setActiveSpice(idx)}
+                      onFocus={() => setActiveSpice(idx)}
+                      onClick={() => setActiveSpice(idx)}
+                    >
+                      <span className="ee-spice-num">0{idx + 1}</span>
+                      <div className="ee-spice-main">
+                        <span className="ee-spice-name">{spice.name}</span>
+                        <span className="ee-spice-origin">{spice.origin}</span>
+                      </div>
+                      <p className="ee-spice-note">{spice.note}</p>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="ee-spice-orb-stage">
+              <div
+                className="ee-spice-orb"
+                style={{
+                  '--c1': SPICES[activeSpice].colors[0],
+                  '--c2': SPICES[activeSpice].colors[1],
+                  '--c3': SPICES[activeSpice].colors[2],
+                  '--c4': SPICES[activeSpice].colors[3],
+                }}
+              >
+                <div className="ee-spice-orb-spin" aria-hidden="true" />
+                <div className="ee-spice-orb-core">
+                  <span className="ee-spice-orb-origin">{SPICES[activeSpice].origin}</span>
+                  <strong className="ee-spice-orb-title">{SPICES[activeSpice].name}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          6. THE WHOLE TABLE (FULL MENU INDEX WITH 3D HOVER PREVIEW)
+          ==================================================================== */}
+      <section className="ee-table-section" aria-label="Full menu index">
+        <div className="ee-container">
+          <div className="ee-table-header">
+            <h2 className="ee-section-heading">
+              <SplitHeading text="The whole" italicWord="table." />
+            </h2>
+
+            <div className="ee-filter-bar" role="group" aria-label="Filter menu by category">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`ee-filter-pill ${selectedCat === cat ? 'is-active' : ''}`}
+                  onClick={() => setSelectedCat(cat)}
+                  aria-pressed={selectedCat === cat}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className="ee-menu-rows"
+            onMouseLeave={() => setHoveredDish(null)}
+          >
+            {filteredDishes.map((dish, idx) => (
+              <div
+                key={dish.id}
+                className="ee-menu-row"
+                onMouseEnter={(e) => {
+                  setHoveredDish(dish);
+                  setHoverPos({ x: e.clientX, y: e.clientY });
+                }}
+                onMouseMove={(e) => {
+                  setHoverPos({ x: e.clientX, y: e.clientY });
+                }}
+              >
+                <span className="ee-row-sweep" aria-hidden="true" />
+                <span className="ee-row-num">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+
+                <div className="ee-row-thumb">
+                  <DishArt dish={dish} />
+                </div>
+
+                <div className="ee-row-details">
+                  <h3 className="ee-row-title">
+                    {dish.name} <em>{dish.accent}</em>
+                  </h3>
+                  <p className="ee-row-desc">{dish.desc}</p>
+                </div>
+
+                <span className="ee-row-leader" aria-hidden="true" />
+                <span className="ee-row-price">{dish.price}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Floating 3D Hover Dish Preview (Desktop) */}
+          {hoveredDish && (
+            <div
+              className="ee-hover-preview"
+              style={{
+                transform: `translate3d(${hoverPos.x + 28}px, ${hoverPos.y - 95}px, 40px) rotateX(8deg) rotateY(-10deg)`,
+              }}
+              aria-hidden="true"
+            >
+              <DishArt dish={hoveredDish} />
+              <span className="ee-preview-label">
+                {hoveredDish.name} <em>{hoveredDish.accent}</em>
+              </span>
+            </div>
+          )}
+
+          {/* Magnetic CTA Button */}
+          <div className="ee-cta-wrap">
+            <button
+              ref={reserveBtnRef}
+              type="button"
+              className="ee-magnetic-btn"
+              onMouseMove={handleMagneticMove}
+              onMouseLeave={handleMagneticLeave}
+              onClick={() => setReservedToast((prev) => !prev)}
+            >
+              <span className="ee-btn-shine" aria-hidden="true" />
+              <span className="ee-btn-text">Reserve a table</span>
+            </button>
+            {reservedToast && (
+              <p className="ee-reserve-note" role="status">
+                Concierge desk notified — evening seatings open from 6:30 PM at Elite Escape.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
-
-export default Menu;
